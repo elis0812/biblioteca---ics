@@ -25,3 +25,5 @@ devoluções, atrasados, histórico e cópia de segurança.
   devolver, ver nomes/histórico e baixar a cópia exigem a senha da equipe, **conferida no servidor**.
 - A senha é guardada só como hash (bcrypt). Erros demais bloqueiam novas tentativas por 15 minutos.
 - O nome da criança é montado no servidor como "Primeiro nome + inicial" (ex.: Ana S.).
+
+Site no ar: https://biblioteca-ics.vercel.app 🎉
