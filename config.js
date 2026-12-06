@@ -7,7 +7,7 @@
 
 window.BIBLIOTECA_CONFIG = {
   // Ex.: "https://abcdefghijkl.supabase.co"
-  SUPABASE_URL: "https://zeyabkehlsuqxiywdhlc.supabase.co/rest/v1/",
+  SUPABASE_URL: "https://zeyabkehlsuqxiywdhlc.supabase.co",
 
   // A chave pública: começa com "sb_publishable_" (ou é a chave "anon public").
   // Esta chave PODE ficar visível no site — quem protege os dados é a senha da equipe.
