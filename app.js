@@ -43,7 +43,6 @@
     return String(t ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
   }
   const FAIXA_NOME = { "0-3": "0 a 3 anos", "4-6": "4 a 6 anos", "7-9": "7 a 9 anos", "10-12": "10 a 12 anos", "13+": "13+ anos" };
-  const ORIGEM_NOME = { "doação": "Doação", "casa da Elis": "Casa da Elis", "outro": "Outro" };
 
   let recadoTimer;
   function recado(msg, ruim) {
@@ -183,7 +182,6 @@
     if (l.tamanho) etq.push("📏 " + l.tamanho[0].toUpperCase() + l.tamanho.slice(1));
     if (l.ilustracao === true) etq.push("🎨 Ilustrado");
     if (l.ilustracao === false) etq.push("🔤 Sem ilustração");
-    if (senha && l.origem) etq.push("🎁 " + ORIGEM_NOME[l.origem]);
 
     let info = "";
     const a = ativos.get(l.id);
@@ -309,7 +307,7 @@
     formLivro.reset();
     $("#livro-titulo-janela").textContent = l ? `✏️ Editar ${numFmt(l.numero)}` : "➕ Novo livro";
     if (l) {
-      for (const campo of ["id", "numero", "titulo", "autor", "faixa_etaria", "genero", "tamanho", "origem", "observacoes"]) {
+      for (const campo of ["id", "numero", "titulo", "autor", "faixa_etaria", "genero", "tamanho", "observacoes"]) {
         formLivro.elements[campo].value = l[campo] ?? "";
       }
       formLivro.elements.ilustracao.value = l.ilustracao === true ? "sim" : l.ilustracao === false ? "nao" : "";
@@ -481,7 +479,6 @@
     genero: ["genero", "categoria", "tipo", "tema"],
     tamanho: ["tamanho", "extensao"],
     ilustracao: ["ilustracao", "ilustrado", "temilustracao", "ilustracoes", "ilustrada"],
-    origem: ["origem", "procedencia", "veiode"],
     observacoes: ["observacoes", "observacao", "obs", "notas", "comentarios"],
   };
   function chaveColuna(nome) {
@@ -504,13 +501,6 @@
     if (t.startsWith("med")) return "médio";
     if (t.startsWith("lon") || t.startsWith("gra")) return "longo";
     return v.trim();
-  }
-  function normOrigem(v) {
-    const t = semAcento(v);
-    if (!t) return "";
-    if (t.startsWith("doa")) return "doação";
-    if (t.includes("elis")) return "casa da Elis";
-    return "outro";
   }
   function normSimNao(v) {
     const t = semAcento(v);
@@ -566,7 +556,6 @@
         genero: bruto.genero || "",
         tamanho: normTamanho(bruto.tamanho || ""),
         ilustracao: normSimNao(bruto.ilustracao || ""),
-        origem: normOrigem(bruto.origem || ""),
         observacoes: bruto.observacoes || "",
       });
     }
@@ -574,10 +563,10 @@
     const mostrar = paraImportar.slice(0, 50);
     $("#importar-previa").innerHTML =
       `<p><b>${paraImportar.length} livros</b> encontrados${paraImportar.length > 50 ? " (mostrando os 50 primeiros)" : ""}:</p>
-      <div class="tabela-rolagem"><table><thead><tr><th>Nº</th><th>Título</th><th>Autor</th><th>Idade</th><th>Gênero</th><th>Tamanho</th><th>Ilustr.</th><th>Origem</th></tr></thead><tbody>` +
+      <div class="tabela-rolagem"><table><thead><tr><th>Nº</th><th>Título</th><th>Autor</th><th>Idade</th><th>Gênero</th><th>Tamanho</th><th>Ilustr.</th></tr></thead><tbody>` +
       mostrar.map((l) => `<tr><td>${l.numero ? esc(numFmt(l.numero)) : "<i>auto</i>"}</td><td>${esc(l.titulo) || '<b style="color:#C0392B">faltando!</b>'}</td>
         <td>${esc(l.autor)}</td><td>${esc(l.faixa_etaria)}</td><td>${esc(l.genero)}</td><td>${esc(l.tamanho)}</td>
-        <td>${l.ilustracao === true ? "sim" : l.ilustracao === false ? "não" : ""}</td><td>${esc(l.origem)}</td></tr>`).join("") +
+        <td>${l.ilustracao === true ? "sim" : l.ilustracao === false ? "não" : ""}</td></tr>`).join("") +
       `</tbody></table></div>`;
     $("#importar-confirmar").disabled = !paraImportar.length;
   });
@@ -630,12 +619,12 @@
         if (!porLivro.has(e.livro_id)) porLivro.set(e.livro_id, []);
         porLivro.get(e.livro_id).push(e);
       }
-      const cab = ["numero", "titulo", "autor", "faixa_etaria", "genero", "tamanho", "ilustracao", "origem", "observacoes",
+      const cab = ["numero", "titulo", "autor", "faixa_etaria", "genero", "tamanho", "ilustracao", "observacoes",
         "situacao", "crianca", "data_retirada", "prazo", "data_devolucao"];
       const linhas = [cab.join(";")];
       for (const l of r.livros) {
         const base = [l.numero, l.titulo, l.autor, l.faixa_etaria, l.genero, l.tamanho,
-          l.ilustracao === true ? "sim" : l.ilustracao === false ? "não" : "", l.origem, l.observacoes];
+          l.ilustracao === true ? "sim" : l.ilustracao === false ? "não" : "", l.observacoes];
         const emps = porLivro.get(l.id) || [];
         const aberto = emps.some((e) => !e.data_devolucao);
         const situacao = aberto ? "emprestado" : "disponível";

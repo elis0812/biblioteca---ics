@@ -158,12 +158,11 @@ ou refazer o Passo 3.
 
 ### Planilha para importar
 Colunas (a ordem não importa): `numero`, `titulo`, `autor`, `faixa_etaria`, `genero`, `tamanho`,
-`ilustracao`, `origem`, `observacoes`. Só o **título** é obrigatório.
+`ilustracao`, `observacoes`. Só o **título** é obrigatório.
 
 - **faixa_etaria:** `0-3`, `4-6`, `7-9`, `10-12` ou `13+`
 - **tamanho:** `curto`, `médio` ou `longo`
 - **ilustracao:** `sim` ou `não`
-- **origem:** `doação`, `casa da Elis` ou `outro`
 
 O arquivo da **"Baixar cópia"** também pode ser importado de volta, se um dia precisar recuperar os livros.
 

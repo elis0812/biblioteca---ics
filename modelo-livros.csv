@@ -1,4 +1,4 @@
-﻿numero;titulo;autor;faixa_etaria;genero;tamanho;ilustracao;origem;observacoes
-1;O Pequeno Príncipe;Antoine de Saint-Exupéry;7-9;Fantasia;médio;sim;doação;
-2;Menina Bonita do Laço de Fita;Ana Maria Machado;4-6;Conto;curto;sim;casa da Elis;Capa um pouco rasgada
-;A Bíblia das Crianças;;4-6;Bíblico;longo;sim;outro;Número em branco = o site numera sozinho
+﻿numero;titulo;autor;faixa_etaria;genero;tamanho;ilustracao;observacoes
+1;O Pequeno Príncipe;Antoine de Saint-Exupéry;7-9;Fantasia;médio;sim;
+2;Menina Bonita do Laço de Fita;Ana Maria Machado;4-6;Conto;curto;sim;Capa um pouco rasgada
+;A Bíblia das Crianças;;4-6;Bíblico;longo;sim;Número em branco = o site numera sozinho
