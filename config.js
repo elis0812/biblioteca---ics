@@ -1,0 +1,18 @@
+// =====================================================================
+//  CONFIGURAÇÃO DO SITE — é só este arquivo que você precisa editar.
+//  Os dois valores abaixo ficam no Supabase, em:
+//  Project Settings (engrenagem) → "Data API" / "API Keys".
+//  (Veja o passo a passo no arquivo GUIA.md)
+// =====================================================================
+
+window.BIBLIOTECA_CONFIG = {
+  // Ex.: "https://abcdefghijkl.supabase.co"
+  SUPABASE_URL: "COLE_AQUI_A_URL_DO_PROJETO",
+
+  // A chave pública: começa com "sb_publishable_" (ou é a chave "anon public").
+  // Esta chave PODE ficar visível no site — quem protege os dados é a senha da equipe.
+  SUPABASE_CHAVE_PUBLICA: "COLE_AQUI_A_CHAVE_PUBLICA",
+
+  // Quantos dias a criança fica com o livro (padrão do formulário de empréstimo).
+  DIAS_DE_EMPRESTIMO: 14,
+};

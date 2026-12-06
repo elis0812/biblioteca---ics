@@ -1,0 +1,231 @@
+/* =========================================================
+   BIBLIOTECA ICS — visual
+   Cores da logo: degradê verde → amarelo → laranja → rosa → roxo
+   ========================================================= */
+:root {
+  --verde: #3BB273;
+  --amarelo: #FFD23F;
+  --laranja: #FF9F1C;
+  --rosa: #FF5C8A;
+  --roxo: #8E44AD;
+  --agua: #2EC4B6;
+  --roxo-escuro: #3D1A6E;
+  --coral: #FF6B6B;
+  --lilas: #C3A6FF;
+  --fundo: #FFF9F0;
+  --texto: #2E2348;
+  --degrade: linear-gradient(100deg, #7BC950, var(--amarelo), var(--laranja), var(--rosa), var(--roxo));
+  --raio: 20px;
+  --sombra: 0 6px 18px rgba(61, 26, 110, .12);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(195, 166, 255, .25) 0 60px, transparent 61px),
+    radial-gradient(circle at 90% 40%, rgba(46, 196, 182, .18) 0 80px, transparent 81px),
+    radial-gradient(circle at 30% 90%, rgba(255, 210, 63, .25) 0 70px, transparent 71px);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3 { font-family: "Baloo 2", "Nunito", sans-serif; margin: 0; line-height: 1.1; }
+
+/* ---------- Topo ---------- */
+.topo { background: var(--degrade); color: #fff; position: relative; padding-bottom: 28px; }
+.topo-conteudo {
+  max-width: 1100px; margin: 0 auto; padding: 18px 16px 8px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.marca { display: flex; align-items: center; gap: 12px; }
+.logo { height: 64px; width: auto; background: #fff; border-radius: 16px; padding: 4px; }
+.topo h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); text-shadow: 0 3px 0 rgba(61, 26, 110, .35); }
+.subtitulo { margin: 2px 0 0; font-weight: 800; text-shadow: 0 1px 2px rgba(61, 26, 110, .5); }
+.onda {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 28px;
+  background: var(--fundo);
+  -webkit-mask: radial-gradient(28px 22px at 50% 100%, #000 98%, transparent) 0 0 / 56px 28px repeat-x;
+          mask: radial-gradient(28px 22px at 50% 100%, #000 98%, transparent) 0 0 / 56px 28px repeat-x;
+}
+
+main { max-width: 1100px; width: 100%; margin: 0 auto; padding: 8px 14px 30px; flex: 1; }
+
+/* ---------- Botões ---------- */
+.botao {
+  font: 800 1rem "Nunito", sans-serif;
+  border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer;
+  color: #fff; box-shadow: 0 4px 0 rgba(0, 0, 0, .15);
+  transition: transform .1s, box-shadow .1s, filter .1s;
+  white-space: nowrap;
+}
+.botao:hover { filter: brightness(1.06); }
+.botao:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, .15); }
+.botao:disabled { opacity: .5; cursor: not-allowed; }
+.botao-pequeno { padding: 7px 12px; font-size: .88rem; }
+.botao-verde { background: var(--verde); }
+.botao-agua { background: var(--agua); }
+.botao-roxo { background: var(--roxo); }
+.botao-laranja { background: var(--laranja); }
+.botao-coral { background: var(--coral); }
+.botao-lilas { background: var(--lilas); color: var(--roxo-escuro); }
+.botao-branco { background: #fff; color: var(--roxo-escuro); }
+.botao-contorno { background: #fff; color: var(--roxo-escuro); box-shadow: inset 0 0 0 2px var(--lilas), 0 4px 0 rgba(0,0,0,.08); }
+
+/* ---------- Avisos ---------- */
+.aviso {
+  background: #fff; border: 3px dashed var(--coral); border-radius: var(--raio);
+  padding: 14px 18px; margin: 12px 0; font-weight: 600;
+}
+
+/* ---------- Painel ---------- */
+.painel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 18px; }
+.cartao-num {
+  border-radius: var(--raio); padding: 14px 10px; text-align: center; color: #fff;
+  box-shadow: var(--sombra); display: flex; flex-direction: column; align-items: center;
+}
+.cartao-num .emoji { font-size: 1.6rem; }
+.cartao-num strong { font: 800 2.2rem "Baloo 2", sans-serif; line-height: 1; margin-top: 4px; }
+.cartao-num span:last-child { font-weight: 800; }
+.cor-roxo { background: linear-gradient(135deg, var(--roxo), var(--roxo-escuro)); }
+.cor-verde { background: linear-gradient(135deg, #7BC950, var(--verde)); }
+.cor-laranja { background: linear-gradient(135deg, var(--amarelo), var(--laranja)); color: var(--roxo-escuro) !important; }
+.cor-coral { background: linear-gradient(135deg, var(--rosa), var(--coral)); }
+
+/* ---------- Atrasados ---------- */
+.atrasados {
+  background: #fff; border: 3px solid var(--coral); border-radius: var(--raio);
+  padding: 14px 16px; margin-bottom: 18px; box-shadow: var(--sombra);
+}
+.atrasados h2 { color: var(--coral); font-size: 1.5rem; margin-bottom: 8px; }
+.atrasados ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.atrasados li {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  background: #FFF0F0; border-radius: 14px; padding: 10px 12px;
+}
+.atrasados .dias { color: var(--coral); font-weight: 800; }
+.atrasados .vazio { background: #EFFFF6; color: var(--verde); font-weight: 800; }
+
+/* ---------- Barra da equipe ---------- */
+.barra-equipe {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+  background: #fff; padding: 12px; border-radius: var(--raio); box-shadow: var(--sombra);
+  border: 3px solid var(--lilas);
+}
+.barra-equipe::before {
+  content: "👩‍🏫 Modo equipe"; width: 100%; font-weight: 800; color: var(--roxo);
+}
+
+/* ---------- Busca ---------- */
+.busca { margin-bottom: 14px; }
+.campo-busca {
+  display: flex; align-items: center; gap: 8px; background: #fff;
+  border-radius: 999px; padding: 4px 18px; box-shadow: var(--sombra);
+  border: 3px solid var(--agua);
+}
+.campo-busca span { font-size: 1.3rem; }
+.campo-busca input { border: 0; outline: 0; flex: 1; font: 600 1.1rem "Nunito", sans-serif; padding: 10px 0; background: transparent; min-width: 0; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.filtros select {
+  font: 600 .95rem "Nunito", sans-serif; padding: 8px 12px; border-radius: 999px;
+  border: 2px solid var(--lilas); background: #fff; color: var(--texto); flex: 1 1 160px;
+}
+.contagem { font-weight: 800; color: var(--roxo); margin: 10px 4px 0; }
+
+/* ---------- Livros ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.carregando, .nada { grid-column: 1 / -1; text-align: center; font-weight: 800; font-size: 1.2rem; color: var(--roxo); padding: 30px 0; }
+
+.livro {
+  background: #fff; border-radius: var(--raio); box-shadow: var(--sombra);
+  padding: 14px 14px 12px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 8px;
+  border-top: 8px solid var(--cor-livro, var(--roxo));
+}
+.livro:nth-child(5n+1) { --cor-livro: var(--verde); }
+.livro:nth-child(5n+2) { --cor-livro: var(--amarelo); }
+.livro:nth-child(5n+3) { --cor-livro: var(--laranja); }
+.livro:nth-child(5n+4) { --cor-livro: var(--rosa); }
+.livro:nth-child(5n+5) { --cor-livro: var(--roxo); }
+.livro-cabeca { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.adesivo {
+  font: 800 1rem "Baloo 2", sans-serif; background: var(--roxo-escuro); color: #fff;
+  padding: 2px 10px; border-radius: 999px; transform: rotate(-3deg); white-space: nowrap;
+}
+.status { font-weight: 800; font-size: .85rem; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.status.disponivel { background: #E3F8EC; color: #1E7A4C; }
+.status.emprestado { background: #FFF1DB; color: #A35A00; }
+.status.atrasado { background: #FFE3E3; color: #C0392B; }
+.livro h3 { font-size: 1.3rem; color: var(--roxo-escuro); }
+.livro .autor { margin: -4px 0 0; color: #6B5F86; font-weight: 600; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 5px; }
+.etiqueta { font-size: .8rem; font-weight: 800; background: #F3EDFF; color: var(--roxo-escuro); border-radius: 999px; padding: 3px 9px; }
+.obs { font-size: .9rem; color: #6B5F86; margin: 0; font-style: italic; }
+.info-emprestimo { font-size: .9rem; background: #FFF8EA; border-radius: 12px; padding: 6px 10px; margin: 0; }
+.livro-acoes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+
+/* ---------- Janelas ---------- */
+.janela {
+  border: 0; border-radius: 26px; padding: 0; width: min(520px, 94vw);
+  box-shadow: 0 20px 60px rgba(61, 26, 110, .35); color: var(--texto);
+  max-height: 92vh;
+}
+.janela-larga { width: min(820px, 96vw); }
+.janela::backdrop { background: rgba(61, 26, 110, .45); backdrop-filter: blur(2px); }
+.janela > form, .janela > div { padding: 20px; display: flex; flex-direction: column; gap: 10px; border-top: 10px solid; border-image: var(--degrade) 1; }
+.janela h2 { color: var(--roxo); font-size: 1.6rem; }
+.janela label { display: flex; flex-direction: column; gap: 4px; font-weight: 800; font-size: .95rem; }
+.janela label small { font-weight: 600; color: #6B5F86; }
+.janela input, .janela select, .janela textarea {
+  font: 600 1rem "Nunito", sans-serif; padding: 10px 12px; border-radius: 14px;
+  border: 2px solid var(--lilas); background: #FCFAFF; color: var(--texto); width: 100%;
+}
+.janela input:focus, .janela select:focus, .janela textarea:focus { outline: 3px solid var(--agua); border-color: var(--agua); }
+.janela .inicial { text-transform: uppercase; }
+.duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acoes { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.erro { color: #C0392B; font-weight: 800; margin: 0; min-height: 0; }
+.erro:empty { display: none; }
+.dica { background: #EFFBFA; border-radius: 12px; padding: 8px 12px; margin: 0; font-size: .92rem; }
+.livro-alvo { font-weight: 800; color: var(--roxo-escuro); margin: 0; }
+.passos { margin: 0; padding-left: 20px; }
+.passos li { margin-bottom: 4px; }
+
+.tabela-rolagem { overflow-x: auto; max-height: 45vh; overflow-y: auto; border-radius: 12px; border: 2px solid #F0E9FF; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #F0E9FF; white-space: nowrap; }
+th { background: #F3EDFF; position: sticky; top: 0; }
+
+/* ---------- Recado (toast) ---------- */
+.recado {
+  position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 150%);
+  background: var(--roxo-escuro); color: #fff; padding: 12px 20px; border-radius: 999px;
+  font-weight: 800; box-shadow: var(--sombra); transition: transform .3s; z-index: 50;
+  max-width: 92vw; text-align: center;
+}
+.recado:empty, .recado:not(.mostrar) { visibility: hidden; }
+.recado.mostrar { transform: translate(-50%, 0); visibility: visible; }
+.recado.ruim { background: #C0392B; }
+
+.rodape { text-align: center; padding: 18px; font-weight: 800; color: #fff; background: var(--degrade); text-shadow: 0 1px 2px rgba(61,26,110,.5); }
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .painel { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cartao-num strong { font-size: 1.9rem; }
+  .topo-conteudo { justify-content: center; text-align: center; }
+  .marca { flex-direction: column; }
+  .logo { height: 56px; }
+  .duas-colunas { grid-template-columns: 1fr; }
+  .filtros select { flex: 1 1 45%; font-size: .9rem; }
+  .barra-equipe .botao { flex: 1 1 45%; }
+  .janela > form, .janela > div { padding: 16px; }
+  .acoes .botao { flex: 1; }
+}
