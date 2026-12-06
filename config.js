@@ -7,11 +7,11 @@
 
 window.BIBLIOTECA_CONFIG = {
   // Ex.: "https://abcdefghijkl.supabase.co"
-  SUPABASE_URL: "COLE_AQUI_A_URL_DO_PROJETO",
+  SUPABASE_URL: "https://zeyabkehlsuqxiywdhlc.supabase.co/rest/v1/",
 
   // A chave pública: começa com "sb_publishable_" (ou é a chave "anon public").
   // Esta chave PODE ficar visível no site — quem protege os dados é a senha da equipe.
-  SUPABASE_CHAVE_PUBLICA: "COLE_AQUI_A_CHAVE_PUBLICA",
+  SUPABASE_CHAVE_PUBLICA: "sb_publishable_xl61Je-O5UMxujnOvp6sfg_WFLxqH8G",
 
   // Quantos dias a criança fica com o livro (padrão do formulário de empréstimo).
   DIAS_DE_EMPRESTIMO: 14,
