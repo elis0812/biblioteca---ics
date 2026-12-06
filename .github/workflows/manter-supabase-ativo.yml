@@ -1,0 +1,28 @@
+# Visita automática: abre o catálogo do Supabase duas vezes por semana
+# para o projeto grátis não ser pausado por falta de uso.
+# Só LÊ a lista de livros; não muda nenhum dado.
+name: Manter o Supabase ativo
+
+on:
+  schedule:
+    - cron: "17 13 * * 1,4"   # segundas e quintas, por volta das 10h (horário de Brasília)
+  workflow_dispatch:           # permite rodar na mão: aba Actions → "Run workflow"
+
+permissions:
+  contents: read
+
+jobs:
+  visitar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abrir o catálogo
+        run: |
+          URL=$(grep -oE 'SUPABASE_URL:[[:space:]]*"[^"]+"' config.js | cut -d'"' -f2 | sed -E 's#/+$##; s#/rest/v1$##')
+          CHAVE=$(grep -oE 'SUPABASE_CHAVE_PUBLICA:[[:space:]]*"[^"]+"' config.js | cut -d'"' -f2)
+          if [ -z "$URL" ] || [ -z "$CHAVE" ]; then echo "Não achei a URL ou a chave no config.js"; exit 1; fi
+          AUTH=()
+          case "$CHAVE" in eyJ*) AUTH=(-H "Authorization: Bearer $CHAVE");; esac
+          curl --fail-with-body -sS -X POST "$URL/rest/v1/rpc/catalogo" \
+            -H "apikey: $CHAVE" "${AUTH[@]}" -H "Content-Type: application/json" -d '{}' -o /dev/null
+          echo "Supabase visitado com sucesso ✅"

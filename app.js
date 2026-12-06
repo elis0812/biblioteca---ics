@@ -656,7 +656,7 @@
     return;
   }
 
-  sb = window.supabase.createClient(CFG.SUPABASE_URL.replace(/\/+$/, ""), CFG.SUPABASE_CHAVE_PUBLICA, {
+  sb = window.supabase.createClient(CFG.SUPABASE_URL.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, ""), CFG.SUPABASE_CHAVE_PUBLICA, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   atualizarModo();
